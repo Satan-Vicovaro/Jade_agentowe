@@ -29,6 +29,8 @@ public class main {
             container1Profile.setParameter(Profile.MAIN_HOST, "localhost");
             container1Profile.setParameter(Profile.MAIN_PORT, "1099");
             container1Profile.setParameter(Profile.CONTAINER_NAME, "container1");
+            // Create the first secondary container
+            AgentContainer container1 = runtime.createAgentContainer(container1Profile);
 
             // --- Second Secondary Container ---
             // Set up profile for the second secondary container
@@ -36,6 +38,8 @@ public class main {
             container2Profile.setParameter(Profile.MAIN_HOST, "localhost");
             container2Profile.setParameter(Profile.MAIN_PORT, "1099");
             container2Profile.setParameter(Profile.CONTAINER_NAME, "container2");
+            // Create the second secondary container
+            AgentContainer container2 = runtime.createAgentContainer(container2Profile);
 
             // --- Third Secondary Container ---
             // Set up profile for the first secondary container
@@ -45,18 +49,11 @@ public class main {
             container3Profile.setParameter(Profile.CONTAINER_NAME, "container3");
 
             // Create the second secondary container
-//            AgentContainer container3 = runtime.createAgentContainer(container3Profile);
-
-            // Create the second secondary container
-//            AgentContainer container2 = runtime.createAgentContainer(container2Profile);
-
-            // Create the first secondary container
-//            AgentContainer container1 = runtime.createAgentContainer(container1Profile);
+            AgentContainer container3 = runtime.createAgentContainer(container3Profile);
 
             // Create and start your agent in the container
             AgentController agentController = container.createNewAgent("myAgent", MigratingAgent.class.getName(), new Object[]{});
             agentController.start();
-
             System.out.println("Agent " + agentController.getName() + " has been started.");
 
         } catch (Exception e) {

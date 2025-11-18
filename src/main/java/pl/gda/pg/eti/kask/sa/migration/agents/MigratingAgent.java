@@ -14,6 +14,8 @@ import lombok.Getter;
 import lombok.Setter;
 import pl.gda.pg.eti.kask.sa.migration.behaviours.*;
 
+import javax.swing.*;
+
 
 /**
  *
@@ -27,11 +29,11 @@ public class MigratingAgent extends Agent {
     private List<Location> locations;
     @Setter
     @Getter
-    private long jumpTime = 1500; // millis
+    private long jumpTime = 500; // millis
 
-    private long deleteContainerTime = 3000; // millis
+    private long deleteContainerTime = 3200; // millis
 
-    private long createContainerTime = 2000; // millis
+    private long createContainerTime = 3000; // millis
 
     @Setter
     @Getter
@@ -60,12 +62,6 @@ public class MigratingAgent extends Agent {
         seq.addSubBehaviour(new MigratingBehaviour(this));
         addBehaviour(seq);
 
-//        try {
-//            Thread.sleep(1000);
-//        } catch (InterruptedException e) {
-//            e.printStackTrace();
-//        }
-
         this.addBehaviour(new CreateContainerBehaviour(this, createContainerTime,"Cool-container "));
         this.addBehaviour(new DeleteContainerBehaviour(this, deleteContainerTime));
         this.addBehaviour(new RefreshMigratingBehaviour(this, jumpTime));
@@ -75,16 +71,14 @@ public class MigratingAgent extends Agent {
     protected void afterMove() {
         try {
             System.out.println("Im in new place! " + getContainerController().getContainerName());
+//            JOptionPane.showMessageDialog(null, "Im in new place  " + this.here().getName());
             super.afterMove();
             ContentManager cm = getContentManager();
             cm.registerLanguage(new SLCodec());
             cm.registerOntology(MobilityOntology.getInstance());
 
-//            SequentialBehaviour seq = new SequentialBehaviour();
-//            seq.addSubBehaviour(new RequestContainersListBehaviour(this));
-//            seq.addSubBehaviour(new ReceiveContainersListBehaviour(this, conversationId));
-//            seq.addSubBehaviour(new MigratingBehaviour(this));
-//            addBehaviour(seq);
+            // ontology for managing containers
+            getContentManager().registerOntology(JADEManagementOntology.getInstance());
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

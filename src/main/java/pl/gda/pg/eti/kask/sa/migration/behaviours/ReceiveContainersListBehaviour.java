@@ -39,7 +39,6 @@ public class ReceiveContainersListBehaviour extends Behaviour {
     public void onStart() {
         super.onStart();
         mt = MessageTemplate.MatchConversationId(conversationId);
-//        myAgent.addBehaviour(new MigratingBehaviour(myAgent,1000));
     }
 
     @Override
@@ -53,6 +52,7 @@ public class ReceiveContainersListBehaviour extends Behaviour {
                 items.iterator().forEachRemaining(i -> {
                     locations.add((Location) i);
                 });
+
                 //locations.remove(myAgent.here());
                 myAgent.setLocations(locations);
                 done = true;

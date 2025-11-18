@@ -29,10 +29,9 @@ public class MigratingBehaviour extends Behaviour {
         List<Location> locations = myAgent.getLocations();
         locations.sort((loc1,loc2) -> loc1.getName().compareTo(loc2.getName()));
             if (!myAgent.canIMove) {
-//                System.out.println("Cant move, skipping this tick");
                 return;
             }
-            System.out.println("Locations: " + locations);
+
             int nextLocation  = (myAgent.getCurrentContainerIndex()) % locations.size();
 
             myAgent.setCurrentContainerIndex(nextLocation + 1);

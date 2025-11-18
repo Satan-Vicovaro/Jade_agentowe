@@ -37,13 +37,15 @@ public class DeleteContainerBehaviour extends TickerBehaviour {
             int indexToKill = Math.abs(rng.nextInt()) % locations.size();
             String myContainerName = myAgent.getContainerController().getContainerName();
             String containerToKillName = locations.get(indexToKill).getName();
+
             if(containerToKillName.equals("Main-Container")) {
-                System.out.println("I dont want to delete Main-Container quiting");
+                System.out.println("I don't want to delete Main-Container quiting");
                 myAgent.canIMove = true;
                 return;
             }
+
             if (containerToKillName.equals(myContainerName)) {
-                System.out.println("I dont want to delete container user is currently in");
+                System.out.println("I don't want to delete container I'm is currently in, quiting");
                 myAgent.canIMove = true;
                 return;
             }
@@ -66,10 +68,11 @@ public class DeleteContainerBehaviour extends TickerBehaviour {
             System.out.println(getAgent().getLocalName() 
                 + " requested to kill container: " + containerToKillName);
 
+            // Inline behaviour waiting for response
             myAgent.addBehaviour(new AchieveREInitiator(myAgent, request) {
                 @Override
                 protected void handleInform(ACLMessage inform) {
-                    System.out.println("Container deleted ;3");
+                    System.out.println("Container deleted!");
                     MigratingAgent myAgent = (MigratingAgent) getAgent();
                     myAgent.canIMove = true;
                 }
@@ -80,10 +83,7 @@ public class DeleteContainerBehaviour extends TickerBehaviour {
                     myAgent.canIMove = true;
                 }
             });
-
         } catch (Exception e) {
-//            MigratingAgent myAgent = (MigratingAgent) getAgent();
-//            myAgent.canIMove = true;
             throw new RuntimeException(e);
         }
     }

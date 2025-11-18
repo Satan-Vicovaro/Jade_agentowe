@@ -4,6 +4,7 @@ import jade.content.lang.Codec;
 import jade.content.lang.sl.SLCodec;
 import jade.content.onto.OntologyException;
 import jade.content.onto.basic.Action;
+import jade.core.behaviours.Behaviour;
 import jade.core.behaviours.OneShotBehaviour;
 import jade.domain.JADEAgentManagement.QueryPlatformLocationsAction;
 import jade.domain.mobility.MobilityOntology;
@@ -18,7 +19,7 @@ import pl.gda.pg.eti.kask.sa.migration.agents.MigratingAgent;
  * @author psysiu
  */
 @Log
-public class RequestContainersListBehaviour extends OneShotBehaviour {
+public class RequestContainersListBehaviour extends Behaviour {
 
     protected final MigratingAgent myAgent;
     boolean done = false;
@@ -46,5 +47,10 @@ public class RequestContainersListBehaviour extends OneShotBehaviour {
         } catch (Codec.CodecException | OntologyException ex) {
             log.log(Level.WARNING, ex.getMessage(), ex);
         }
+    }
+
+    @Override
+    public boolean done() {
+        return done;
     }
 }

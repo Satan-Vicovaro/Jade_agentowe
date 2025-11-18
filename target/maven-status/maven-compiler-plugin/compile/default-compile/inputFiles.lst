@@ -1,0 +1,8 @@
+/home/lukasz/IdeaProjects/Jade_agentowe_3_part_3/src/main/java/pl/gda/pg/eti/kask/sa/migration/behaviours/ReceiveContainersListBehaviour.java
+/home/lukasz/IdeaProjects/Jade_agentowe_3_part_3/src/main/java/pl/gda/pg/eti/kask/sa/migration/agents/MigratingAgent.java
+/home/lukasz/IdeaProjects/Jade_agentowe_3_part_3/src/main/java/pl/gda/pg/eti/kask/sa/migration/behaviours/ReceiveAgentsListBehaviour.java
+/home/lukasz/IdeaProjects/Jade_agentowe_3_part_3/src/main/java/pl/gda/pg/eti/kask/sa/migration/behaviours/RequestAgentsListBehaviour.java
+/home/lukasz/IdeaProjects/Jade_agentowe_3_part_3/src/main/java/pl/gda/pg/eti/kask/sa/migration/behaviours/RequestContainersListBehaviour.java
+/home/lukasz/IdeaProjects/Jade_agentowe_3_part_3/src/main/java/pl/gda/pg/eti/kask/sa/migration/utilities/WelcomingMetadata.java
+/home/lukasz/IdeaProjects/Jade_agentowe_3_part_3/src/main/java/pl/gda/pg/eti/kask/sa/migration/behaviours/MessageLoopBehaviour.java
+/home/lukasz/IdeaProjects/Jade_agentowe_3_part_3/src/main/java/pl/gda/pg/eti/kask/sa/migration/behaviours/MigratingBehaviour.java
